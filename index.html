@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAVAT Тайбекова — Меню</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14121C;
+    --bg-elev:#1E1A2A;
+    --bg-elev-2:#282140;
+    --line:#332C48;
+    --copper:#E0A458;
+    --copper-dark:#B97B34;
+    --copper-soft:rgba(224,164,88,.14);
+    --teal:#3FA79C;
+    --ivory:#F5EFE4;
+    --muted:#AEA4C7;
+    --danger:#E0704F;
+    --radius-lg:22px;
+    --radius-md:14px;
+    --radius-sm:10px;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(96px + var(--safe-b));
+  }
+  h1,h2{margin:0;font-family:'Unbounded',sans-serif;}
+  ::selection{background:var(--copper);color:#14121C;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  input{font-family:inherit;}
+
+  /* ---------- header ---------- */
+  .header{
+    position:relative;
+    padding:28px 20px 34px;
+    background:linear-gradient(160deg,#1B1726 0%, #221C33 60%, #241C2E 100%);
+    overflow:hidden;
+  }
+  .header::before{
+    content:"🌙";
+    position:absolute;
+    top:-18px; right:-6px;
+    font-size:120px;
+    opacity:.07;
+    filter:blur(.5px);
+    transform:rotate(12deg);
+  }
+  .header-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    position:relative;
+    z-index:1;
+  }
+  .header-actions{
+    display:flex;
+    gap:8px;
+    flex:0 0 auto;
+  }
+  .icon-btn{
+    width:36px; height:36px;
+    border-radius:50%;
+    border:1px solid rgba(224,164,88,.35);
+    background:rgba(224,164,88,.1);
+    color:var(--copper);
+    font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+    flex:0 0 auto;
+  }
+  .icon-btn:active{transform:scale(.9);}
+  .icon-btn.active{background:var(--copper); color:#1B1408; border-color:var(--copper);}
+  .eyebrow{
+    font-family:'Unbounded',sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:10px;
+    position:relative;
+    z-index:1;
+  }
+  .brand{
+    font-size:28px;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    position:relative;
+    z-index:1;
+  }
+  .tagline{
+    margin-top:8px;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:500;
+    position:relative;
+    z-index:1;
+  }
+  .meta{
+    margin-top:18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 16px;
+    font-size:12.5px;
+    color:var(--muted);
+    position:relative;
+    z-index:1;
+  }
+  .meta span{white-space:nowrap;}
+  .scallop{
+    height:16px;
+    background-image:radial-gradient(circle at 10px 0px, transparent 11px, #241C2E 12px);
+    background-size:20px 16px;
+    background-repeat:repeat-x;
+    background-position:2px 0;
+  }
+
+  /* ---------- sticky category nav + search ---------- */
+  .navwrap{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg);
+    padding:12px 0 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:0 16px;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .pill{
+    flex:0 0 auto;
+    border:1px solid var(--line);
+    background:var(--bg-elev);
+    color:var(--muted);
+    padding:9px 15px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .pill.active{
+    background:var(--copper);
+    border-color:var(--copper);
+    color:#1B1408;
+  }
+  .searchrow{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px 0;
+  }
+  .search-input{
+    flex:1;
+    background:var(--bg-elev);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 14px;
+    color:var(--ivory);
+    font-size:13.5px;
+  }
+  .search-input::placeholder{color:var(--muted);}
+  .search-input:focus{outline:none; border-color:var(--copper);}
+  .search-clear{
+    width:32px; height:32px; flex:0 0 auto;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--bg-elev);
+    color:var(--muted);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- edit mode banner ---------- */
+  .edit-banner{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:14px 16px 0;
+    padding:11px 14px;
+    background:var(--copper-soft);
+    border:1px solid rgba(224,164,88,.35);
+    border-radius:var(--radius-md);
+    font-size:12px;
+    line-height:1.4;
+    color:var(--copper);
+  }
+  body.edit-mode .edit-banner{display:flex;}
+  .edit-banner button{
+    flex:0 0 auto;
+    background:var(--copper);
+    color:#1B1408;
+    border:none;
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  /* ---------- category sections ---------- */
+  main{padding:6px 16px 20px;}
+  .cat{padding-top:26px;}
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:4px;
+  }
+  .cat-emoji{font-size:19px;}
+  .cat-head h2{
+    font-size:16.5px;
+    font-weight:700;
+    letter-spacing:.01em;
+  }
+  .cat-count{
+    color:var(--muted);
+    font-size:12.5px;
+    font-weight:500;
+    margin-left:auto;
+  }
+  .cat-del{
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:14px;
+    cursor:pointer;
+    padding:2px 4px;
+  }
+  .cat-divider{
+    height:1px;
+    background:linear-gradient(90deg, var(--teal) 0, var(--line) 40%, var(--line) 100%);
+    opacity:.5;
+    margin:12px 0 14px;
+  }
+
+  .items{display:flex; flex-direction:column;}
+  .item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .item:last-child{border-bottom:none;}
+  .item-main{flex:1; min-width:0;}
+  .item-name{
+    font-size:15px;
+    font-weight:700;
+    color:var(--ivory);
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    font-family:'Unbounded',sans-serif;
+    font-size:9px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    background:var(--copper-soft);
+    color:var(--copper);
+    padding:3px 7px;
+    border-radius:999px;
+    font-weight:700;
+  }
+  .badge-toggle{
+    font-family:'Unbounded',sans-serif;
+    font-size:9px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:3px 7px;
+    border-radius:999px;
+    font-weight:700;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--muted);
+    cursor:pointer;
+  }
+  .badge-toggle.active{
+    background:var(--copper-soft);
+    color:var(--copper);
+    border-color:transparent;
+  }
+  .item-desc{
+    margin-top:3px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.4;
+  }
+
+  /* editable fields */
+  body.edit-mode .item-name-text[contenteditable],
+  body.edit-mode .item-desc[contenteditable],
+  body.edit-mode .cat-head h2[contenteditable],
+  body.edit-mode .cat-emoji[contenteditable]{
+    outline:none;
+    border-bottom:1px dashed rgba(224,164,88,.55);
+    cursor:text;
+    border-radius:2px;
+    min-width:10px;
+    display:inline-block;
+  }
+  body.edit-mode .item-desc[contenteditable]{display:block;}
+  body.edit-mode .item-name-text:focus,
+  body.edit-mode .item-desc:focus,
+  body.edit-mode .cat-head h2:focus,
+  body.edit-mode .cat-emoji:focus{
+    border-bottom-color:var(--copper);
+    background:rgba(224,164,88,.07);
+  }
+  body.edit-mode .item-desc:empty:before{
+    content:attr(data-placeholder);
+    color:var(--muted);
+    opacity:.55;
+  }
+
+  /* ---------- stepper / delete control ---------- */
+  .stepper{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:0;
+    min-width:40px;
+    justify-content:flex-end;
+  }
+  .btn-add{
+    width:36px; height:36px;
+    border-radius:50%;
+    border:1.5px solid var(--copper);
+    background:transparent;
+    color:var(--copper);
+    font-size:19px;
+    line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .btn-add:active{transform:scale(.92);}
+  .stepper .btn-minus, .stepper .btn-plus{
+    width:30px; height:30px;
+    border-radius:50%;
+    border:none;
+    background:var(--copper);
+    color:#1B1408;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .1s ease;
+  }
+  .stepper .btn-minus:active, .stepper .btn-plus:active{transform:scale(.9);}
+  .stepper .qty{
+    min-width:26px;
+    text-align:center;
+    font-weight:800;
+    font-size:14.5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .btn-del{
+    width:32px; height:32px;
+    border-radius:50%;
+    border:1.5px solid var(--danger);
+    background:transparent;
+    color:var(--danger);
+    font-size:14px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .btn-del:active{transform:scale(.92);}
+
+  /* add item / add category ghost buttons */
+  .add-item-btn, .add-cat-btn{
+    display:none;
+    margin-top:8px;
+    padding:12px 0;
+    border:1.5px dashed var(--line);
+    border-radius:var(--radius-sm);
+    background:transparent;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    width:100%;
+    text-align:center;
+  }
+  .add-cat-btn{
+    margin-top:24px;
+    padding:16px 0;
+    font-size:14px;
+    border-color:var(--copper);
+    color:var(--copper);
+  }
+  body.edit-mode .add-item-btn, body.edit-mode .add-cat-btn{display:block;}
+
+  /* ---------- floating bar ---------- */
+  .bar{
+    position:fixed;
+    left:16px; right:16px;
+    bottom:calc(16px + var(--safe-b));
+    background:linear-gradient(120deg, var(--copper) 0%, var(--copper-dark) 100%);
+    color:#1B1408;
+    border-radius:999px;
+    padding:6px 8px 6px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 10px 30px rgba(224,164,88,.28), 0 2px 8px rgba(0,0,0,.35);
+    z-index:40;
+    transform:translateY(140%);
+    transition:transform .28s cubic-bezier(.32,.9,.35,1.15);
+  }
+  .bar.visible{transform:translateY(0);}
+  .bar-info{display:flex; flex-direction:column; line-height:1.25;}
+  .bar-label{font-size:11px; font-weight:600; opacity:.75;}
+  .bar-count{font-size:16px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .bar-cta{
+    background:#1B1408;
+    color:var(--ivory);
+    border:none;
+    border-radius:999px;
+    padding:12px 18px;
+    font-size:14px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+  }
+
+  /* ---------- overlay + sheet ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(10,8,16,.6);
+    opacity:0; pointer-events:none;
+    transition:opacity .22s ease;
+    z-index:50;
+  }
+  .overlay.visible{opacity:1; pointer-events:auto;}
+  .sheet{
+    position:fixed; left:0; right:0; bottom:0;
+    max-height:86vh;
+    background:var(--bg-elev-2);
+    border-radius:26px 26px 0 0;
+    z-index:60;
+    display:flex; flex-direction:column;
+    transform:translateY(100%);
+    transition:transform .3s cubic-bezier(.32,.9,.35,1.05);
+    padding-bottom:var(--safe-b);
+    box-shadow:0 -10px 40px rgba(0,0,0,.4);
+  }
+  .sheet.visible{transform:translateY(0);}
+  .sheet-handle{
+    width:40px; height:4px;
+    background:var(--line);
+    border-radius:99px;
+    margin:12px auto 4px;
+  }
+  .sheet-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+    padding:10px 20px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .sheet-head h2{font-size:17px; font-weight:700;}
+  .sheet-head-actions{display:flex; align-items:center; gap:14px;}
+  .sheet-clear{
+    background:none; border:none;
+    color:var(--muted);
+    font-size:13px; font-weight:600;
+    cursor:pointer;
+  }
+  .sheet-close{
+    background:var(--bg-elev);
+    border:none;
+    width:32px; height:32px;
+    border-radius:50%;
+    color:var(--ivory);
+    font-size:16px;
+    cursor:pointer;
+    flex:0 0 auto;
+  }
+  .sheet-table-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 20px 4px;
+  }
+  .sheet-table-row label{
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:600;
+    flex:0 0 auto;
+  }
+  .table-input{
+    flex:1;
+    background:var(--bg-elev);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 12px;
+    color:var(--ivory);
+    font-size:13.5px;
+  }
+  .table-input::placeholder{color:var(--muted);}
+  .table-input:focus{outline:none; border-color:var(--copper);}
+  .sheet-body{
+    overflow-y:auto;
+    padding:6px 20px 10px;
+    flex:1;
+  }
+  .sheet-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .sheet-row:last-child{border-bottom:none;}
+  .sheet-row-name{font-size:14px; font-weight:700;}
+  .sheet-row-desc{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.35;}
+  .empty{color:var(--muted); font-size:14px; text-align:center; padding:36px 10px;}
+  .sheet-footer{
+    padding:14px 20px 18px;
+    border-top:1px solid var(--line);
+  }
+  .sheet-total-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px;
+  }
+  .sheet-total-label{color:var(--muted); font-size:13.5px; font-weight:600;}
+  .sheet-total-value{font-size:18px; font-weight:800; color:var(--copper);}
+  .sheet-actions{display:flex; gap:10px;}
+  .secondary-btn{
+    flex:1;
+    background:transparent;
+    border:1.5px solid var(--copper);
+    color:var(--copper);
+    border-radius:999px;
+    padding:14px 10px;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .secondary-btn:active{transform:scale(.98);}
+  .submit-btn{
+    flex:1.3;
+    background:var(--copper);
+    color:#1B1408;
+    border:none;
+    border-radius:999px;
+    padding:14px 10px;
+    font-size:13.5px;
+    font-weight:800;
+    cursor:pointer;
+  }
+  .submit-btn:active{transform:scale(.98);}
+  .success{
+    text-align:center;
+    padding:44px 20px;
+  }
+  .success-icon{
+    font-size:38px;
+    color:var(--teal);
+    display:block;
+    margin-bottom:12px;
+  }
+  .success p{margin:4px 0; font-size:15px; font-weight:700;}
+  .success-sub{color:var(--muted) !important; font-size:13px !important; font-weight:500 !important;}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(100px + var(--safe-b));
+    transform:translateX(-50%) translateY(20px);
+    background:#1B1408;
+    color:var(--ivory);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:80;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);
+    white-space:nowrap;
+    max-width:88vw;
+    text-overflow:ellipsis;
+    overflow:hidden;
+  }
+  .toast.visible{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  :focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  @media (min-width:640px){
+    .header{padding:36px 40px 40px;}
+    main{padding:6px 40px 20px; max-width:720px; margin:0 auto;}
+    .navwrap{padding-left:0;}
+    .nav{padding-left:40px;}
+    .searchrow{padding-left:40px; padding-right:40px;}
+    .bar{left:auto; right:40px; width:380px;}
+    .sheet{left:50%; transform:translate(-50%,100%); width:480px; border-radius:26px 26px 0 0;}
+    .sheet.visible{transform:translate(-50%,0);}
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <div class="eyebrow">Восточная · казахская · узбекская кухня</div>
+      <div class="header-actions">
+        <button class="icon-btn" id="edit-toggle" title="Редактировать меню" aria-label="Редактировать меню">✏️</button>
+        <button class="icon-btn" id="export-btn" title="Скачать сайт с изменениями" aria-label="Скачать сайт с изменениями">⬇️</button>
+      </div>
+    </div>
+    <h1 class="brand">RAVAT Тайбекова</h1>
+    <div class="tagline">В лучших традициях Востока! 🌙</div>
+    <div class="meta">
+      <span>📍 Елубай Тайбеков к-сі, 13, Астана</span>
+      <span>🕐 12:00–23:45 ежедневно</span>
+      <span>☎ +7 706 656 5500</span>
+    </div>
+  </div>
+  <div class="scallop"></div>
+
+  <div class="navwrap">
+    <nav class="nav" id="nav"></nav>
+    <div class="searchrow">
+      <input type="search" class="search-input" id="search" placeholder="Найти блюдо…" aria-label="Поиск по меню">
+      <button class="search-clear" id="search-clear" hidden aria-label="Очистить поиск">✕</button>
+    </div>
+  </div>
+
+  <div class="edit-banner">
+    <span>Режим редактирования: правки видны сразу, но не сохраняются сами по себе — скачайте файл, чтобы сохранить их навсегда.</span>
+    <button id="edit-banner-export">Скачать</button>
+  </div>
+
+  <main id="menu"></main>
+
+  <p class="empty" id="no-results" style="display:none">Ничего не найдено</p>
+
+  <div class="bar" id="bar">
+    <div class="bar-info">
+      <span class="bar-label">Выбрано</span>
+      <span class="bar-count" id="bar-count">0 позиций</span>
+    </div>
+    <button class="bar-cta" id="bar-cta">Смотреть заказ →</button>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ваш заказ">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2>Ваш заказ</h2>
+      <div class="sheet-head-actions">
+        <button class="sheet-clear" id="sheet-clear">Очистить</button>
+        <button class="sheet-close" id="sheet-close" aria-label="Закрыть">✕</button>
+      </div>
+    </div>
+    <div class="sheet-table-row">
+      <label for="table-number">Стол</label>
+      <input type="text" class="table-input" id="table-number" placeholder="номер, необязательно" inputmode="numeric">
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-footer" id="sheet-footer">
+      <div class="sheet-total-row">
+        <span class="sheet-total-label">Итого</span>
+        <span class="sheet-total-value" id="sheet-total">0 позиций</span>
+      </div>
+      <div class="sheet-actions">
+        <button class="secondary-btn" id="share-btn">📤 Поделиться</button>
+        <button class="submit-btn" id="submit-btn">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  /* MENU_DATA_START */
+  const MENU = [
+  {
+    "id": "salads",
+    "title": "Салаты",
+    "emoji": "🥗",
+    "items": [
+      {
+        "id": "s1",
+        "n": "Салат из огурцов и помидоров",
+        "d": "помидоры, огурцы, майонез/масло"
+      },
+      {
+        "id": "s2",
+        "n": "Винегрет",
+        "d": "картофель, свёкла, огурцы солёные, горох, квашеная капуста, оливковое масло"
+      },
+      {
+        "id": "s3",
+        "n": "Оливье",
+        "d": "говядина, картофель, морковь, огурцы солёные, горох зелёный, яйца куриные и перепелиные"
+      },
+      {
+        "id": "s4",
+        "n": "Ачичук",
+        "d": "помидоры, лук, базилик",
+        "pop": true
+      },
+      {
+        "id": "s5",
+        "n": "Апельсиновый с сыром рикотта",
+        "d": "апельсин, манго консервированное, оливки, оливковое масло, горчица, микс салата, черри, рикотта, грецкий орех"
+      },
+      {
+        "id": "s6",
+        "n": "Рукола с креветками",
+        "d": "рукола, черри, креветки, страчателла, лимон, оливковое масло, пармезан, соль, перец"
+      },
+      {
+        "id": "s7",
+        "n": "Салат Цезарь",
+        "d": "айсберг, куриное филе, крутоны, черри, авторский соус, сыр пармезан"
+      },
+      {
+        "id": "s8",
+        "n": "Буратта",
+        "d": "помидор, руккола, ягода, сыр буратта, миндальные лепестки, соус песто, бальзамический крем"
+      },
+      {
+        "id": "s9",
+        "n": "Хрустящие баклажаны с йогуртовой заправкой",
+        "d": "баклажан, помидоры, чеснок, базилик, кинза, укроп, йогурт, оливковое масло"
+      },
+      {
+        "id": "s10",
+        "n": "Курица с овощами в остром соусе",
+        "d": "куриное филе, болгарский перец, кинза, чеснок, стручковый перец, паприка острая, соль, оливковое масло"
+      },
+      {
+        "id": "s11",
+        "n": "Смак",
+        "d": "сухари, помидоры черри, сыр, огурец, майонез, чеснок"
+      },
+      {
+        "id": "s12",
+        "n": "Фирменный салат",
+        "d": "колбаса с индейкой, куриное филе, говядина, салатный лист, лолло россо, кукуруза, сыр, майонез"
+      },
+      {
+        "id": "s13",
+        "n": "Греческий салат",
+        "d": "огурцы, черри, болгарский перец, оливки, маслины, сыр фетакса, микс салата, фирменный соус"
+      },
+      {
+        "id": "s14",
+        "n": "Восточный салат",
+        "d": "огурцы, помидоры, говядина, перец, лук шаллот, соль, соя, оливковое масло"
+      },
+      {
+        "id": "s15",
+        "n": "Маринованное ассорти",
+        "d": "маринованные корнишоны и консервированные помидоры"
+      },
+      {
+        "id": "s16",
+        "n": "Капрезе",
+        "d": "помидоры, моцарелла, руккола, соус песто, бальзамический крем, кедровые орехи"
+      }
+    ]
+  },
+  {
+    "id": "hot",
+    "title": "Горячие блюда",
+    "emoji": "🥘",
+    "items": [
+      {
+        "id": "h1",
+        "n": "Казан кебаб",
+        "d": "корейка молодого барашка, обжаренная и тушёная в казане с картофелем и луком",
+        "pop": true
+      },
+      {
+        "id": "h2",
+        "n": "Долма с капустными листьями",
+        "d": "фарш говядина, соль, перец, лук"
+      },
+      {
+        "id": "h3",
+        "n": "Долма в виноградных листьях",
+        "d": "фарш говядина, соль, перец, лук"
+      },
+      {
+        "id": "h4",
+        "n": "Ассорти долма",
+        "d": "долма с капустой, долма с виноградными листьями, тефтели"
+      },
+      {
+        "id": "h5",
+        "n": "Куырдак",
+        "d": "говядина, картофель, специи"
+      },
+      {
+        "id": "h6",
+        "n": "Мясо по-тайски",
+        "d": "говядина, огурцы, болгарский перец, стручковый перец, томат, рис",
+        "pop": true
+      },
+      {
+        "id": "h7",
+        "n": "Фри с мясом",
+        "d": "картофель фри, говядина, зелёный лук, болгарский перец, специи"
+      },
+      {
+        "id": "h8",
+        "n": "Суйру лагман",
+        "d": "говядина, тесто, болгарский перец, басай, чеснок, сельдерей, специи"
+      },
+      {
+        "id": "h9",
+        "n": "Лазру лагман",
+        "d": "говядина, болгарский перец, тесто, чеснок, специи"
+      },
+      {
+        "id": "h10",
+        "n": "Мушру лагман",
+        "d": "говядина, тесто, мушру, болгарский перец, специи"
+      },
+      {
+        "id": "h11",
+        "n": "Домашний лагман",
+        "d": "говядина, тесто, басай, болгарский перец, чеснок, специи",
+        "pop": true
+      },
+      {
+        "id": "h12",
+        "n": "Горячая фунчоза",
+        "d": "говядина, болгарский перец красный и зелёный, басай, лук, специи, фунчоза"
+      },
+      {
+        "id": "h13",
+        "n": "Гуйру цомян",
+        "d": "говядина, тесто, болгарский перец, басай, томат, чеснок, специи",
+        "pop": true
+      },
+      {
+        "id": "h14",
+        "n": "Гуйру лагман",
+        "d": "говядина, тесто, болгарский перец, басай, томат, чеснок, специи",
+        "pop": true
+      },
+      {
+        "id": "h15",
+        "n": "Казы",
+        "d": "кусочки казы, 30 г"
+      },
+      {
+        "id": "h16",
+        "n": "Перепелиное яйцо",
+        "d": ""
+      },
+      {
+        "id": "h17",
+        "n": "Мастава",
+        "d": "баранина, говядина, картофель, рис, морковь, лук, чеснок, болгарский перец, томат, специи"
+      },
+      {
+        "id": "h18",
+        "n": "Машхурда",
+        "d": "говядина, баранина, картофель, маш, специи",
+        "pop": true
+      },
+      {
+        "id": "h19",
+        "n": "Чучвара / пельмени",
+        "d": "говяжий фарш, лук, сливочное масло, специи",
+        "pop": true
+      },
+      {
+        "id": "h20",
+        "n": "Шурпа из говядины",
+        "d": "говядина, картофель, морковь, чеснок, болгарский перец"
+      },
+      {
+        "id": "h21",
+        "n": "Бодене сопасы (шурпа из перепёлки)",
+        "d": "перепёлка, картофель, морковь, болгарский перец"
+      }
+    ]
+  },
+  {
+    "id": "shashlik",
+    "title": "Шашлыки",
+    "emoji": "🍖",
+    "items": [
+      {
+        "id": "sh1",
+        "n": "Шашлык из баранины",
+        "d": "ароматный, нежный и сочный шашлык из маринованного мяса ягнёнка",
+        "pop": true
+      },
+      {
+        "id": "sh2",
+        "n": "Шашлык из крылышек",
+        "d": "ароматный, нежный и сочный шашлык из маринованных куриных крылышек",
+        "pop": true
+      },
+      {
+        "id": "sh3",
+        "n": "Шашлык из говядины",
+        "d": "ароматный, нежный и сочный шашлык из маринованного говяжьего мяса",
+        "pop": true
+      },
+      {
+        "id": "sh4",
+        "n": "Шашлык молотый",
+        "d": "ароматный, нежный и сочный шашлык из маринованного молотого мяса говядины и молодого барашка",
+        "pop": true
+      },
+      {
+        "id": "sh5",
+        "n": "Фирменный ассорти",
+        "d": "баранина корейка, говяжий хвост, шашлык молотый, крылышки, куриная голень, голубцы, долма, жареный картофель, кукуруза, помидор, огурцы, зелень"
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "title": "Пицца",
+    "emoji": "🍕",
+    "items": [
+      {
+        "id": "p1",
+        "n": "Пицца «4 сезона»",
+        "d": "тесто, фирменный соус, помидоры, казы, колбаса"
+      },
+      {
+        "id": "p2",
+        "n": "Пицца «Маргарита»",
+        "d": "тесто, фирменный соус, сыр, помидоры"
+      },
+      {
+        "id": "p3",
+        "n": "Пицца «Пепперони»",
+        "d": "тесто, фирменный соус, сыр, колбаса"
+      },
+      {
+        "id": "p4",
+        "n": "Пицца с казы",
+        "d": "тесто, фирменный соус, сыр, казы"
+      },
+      {
+        "id": "p5",
+        "n": "Пицца сырная",
+        "d": "тесто, фирменный соус, сыр"
+      },
+      {
+        "id": "p6",
+        "n": "Пицца «Цезарь»",
+        "d": "тесто, фирменный соус, сыр, куриное филе, черри, айсберг"
+      }
+    ]
+  },
+  {
+    "id": "bakery",
+    "title": "Выпечка",
+    "emoji": "🥐",
+    "items": [
+      {
+        "id": "b1",
+        "n": "Лепёшка",
+        "d": "тандырная лепёшка из высококачественной пшеничной муки",
+        "pop": true
+      }
+    ]
+  },
+  {
+    "id": "sides",
+    "title": "Гарниры",
+    "emoji": "🍚",
+    "items": [
+      {
+        "id": "g1",
+        "n": "Фри",
+        "d": "из картофеля",
+        "pop": true
+      },
+      {
+        "id": "g2",
+        "n": "Рис",
+        "d": "варёный рис"
+      }
+    ]
+  },
+  {
+    "id": "drinks",
+    "title": "Напитки",
+    "emoji": "🥤",
+    "items": [
+      {
+        "id": "d1",
+        "n": "Coca-Cola 1 л",
+        "d": ""
+      },
+      {
+        "id": "d2",
+        "n": "Coca-Cola 500 мл",
+        "d": ""
+      },
+      {
+        "id": "d3",
+        "n": "Coca-Cola в банке 450 мл",
+        "d": "жестяная банка"
+      },
+      {
+        "id": "d4",
+        "n": "Coca-Cola стекло 250 мл",
+        "d": "стеклянная бутылка"
+      },
+      {
+        "id": "d5",
+        "n": "Fuse Tea 1 л",
+        "d": ""
+      },
+      {
+        "id": "d6",
+        "n": "Sprite 1 л",
+        "d": ""
+      },
+      {
+        "id": "d7",
+        "n": "Sprite в банке 450 мл",
+        "d": "жестяная банка"
+      },
+      {
+        "id": "d8",
+        "n": "Fanta 1 л",
+        "d": ""
+      },
+      {
+        "id": "d9",
+        "n": "Fanta 500 мл",
+        "d": ""
+      },
+      {
+        "id": "d10",
+        "n": "Fanta в банке 450 мл",
+        "d": "жестяная банка"
+      },
+      {
+        "id": "d11",
+        "n": "Bonaqua 1 л",
+        "d": ""
+      },
+      {
+        "id": "d12",
+        "n": "Bonaqua 500 мл",
+        "d": ""
+      },
+      {
+        "id": "d13",
+        "n": "Piko 1 л",
+        "d": ""
+      },
+      {
+        "id": "d14",
+        "n": "Piko 200 мл",
+        "d": ""
+      }
+    ]
+  }
+];
+  /* MENU_DATA_END */
+
+  const ITEMS = {};
+  MENU.forEach(cat => cat.items.forEach(it => ITEMS[it.id] = it));
+
+  let cart = {};
+  let editMode = false;
+  let sheetOpen = false;
+  let searchQuery = '';
+  let navObserver = null;
+  let toastTimer = null;
+  const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function pluralPositions(n){
+    const mod10 = n % 10, mod100 = n % 100;
+    if(mod10===1 && mod100!==11) return 'позиция';
+    if([2,3,4].includes(mod10) && ![12,13,14].includes(mod100)) return 'позиции';
+    return 'позиций';
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('visible'), 2200);
+  }
+
+  /* ---------- stepper (ordering) / delete control (editing) ---------- */
+  function renderStepper(el, item){
+    const qty = cart[item.id] || 0;
+    if(qty === 0){
+      el.innerHTML = '<button class="btn-add" aria-label="Добавить: ' + esc(item.n) + '">+</button>';
+      el.querySelector('.btn-add').addEventListener('click', () => changeQty(item, 1));
+    } else {
+      el.innerHTML =
+        '<button class="btn-minus" aria-label="Убрать одну порцию: ' + esc(item.n) + '">−</button>' +
+        '<span class="qty">' + qty + '</span>' +
+        '<button class="btn-plus" aria-label="Добавить ещё: ' + esc(item.n) + '">+</button>';
+      el.querySelector('.btn-minus').addEventListener('click', () => changeQty(item, -1));
+      el.querySelector('.btn-plus').addEventListener('click', () => changeQty(item, 1));
+    }
+  }
+
+  function renderControl(el, item){
+    if(editMode){
+      el.innerHTML = '<button class="btn-del" data-id="' + item.id + '" aria-label="Удалить блюдо: ' + esc(item.n) + '">✕</button>';
+      el.querySelector('.btn-del').addEventListener('click', () => deleteItem(item.id));
+    } else {
+      renderStepper(el, item);
+    }
+  }
+
+  function changeQty(item, delta){
+    const cur = cart[item.id] || 0;
+    const next = Math.max(0, cur + delta);
+    if(next === 0) delete cart[item.id]; else cart[item.id] = next;
+
+    const stepperEl = document.querySelector('#item-' + item.id + ' .stepper');
+    if(stepperEl) renderStepper(stepperEl, item);
+
+    updateBar();
+    if(sheetOpen) renderSheet();
+  }
+
+  function updateBar(){
+    const entries = Object.entries(cart);
+    const count = entries.reduce((s, [, q]) => s + q, 0);
+    const bar = document.getElementById('bar');
+    if(count > 0 && !editMode){
+      bar.classList.add('visible');
+      document.getElementById('bar-count').textContent = count + ' ' + pluralPositions(count);
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+
+  /* ---------- order sheet ---------- */
+  function buildOrderText(){
+    const entries = Object.entries(cart);
+    if(entries.length === 0) return '';
+    const lines = entries.map(([id, q]) => '• ' + ITEMS[id].n + (q > 1 ? ' × ' + q : ''));
+    const table = document.getElementById('table-number').value.trim();
+    let header = 'RAVAT Тайбекова — заказ';
+    if(table) header += ' (стол ' + table + ')';
+    return header + '\n\n' + lines.join('\n');
+  }
+
+  async function shareOrder(){
+    const text = buildOrderText();
+    if(!text) return;
+    if(navigator.share){
+      try{ await navigator.share({ title: 'Заказ RAVAT', text }); return; }
+      catch(e){ /* cancelled — fall through to copy */ }
+    }
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast('Список скопирован ✓');
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ document.execCommand('copy'); showToast('Список скопирован ✓'); }
+      catch(e2){ showToast('Не удалось скопировать'); }
+      ta.remove();
+    }
+  }
+
+  function renderSheet(){
+    const body = document.getElementById('sheet-body');
+    const entries = Object.entries(cart);
+    if(entries.length === 0){
+      body.innerHTML = '<p class="empty">Пока пусто.<br>Выберите блюда из меню.</p>';
+      document.getElementById('sheet-total').textContent = '0 позиций';
+      return;
+    }
+    body.innerHTML = entries.map(([id, q]) => {
+      const it = ITEMS[id];
+      return '<div class="sheet-row">' +
+        '<div class="sheet-row-main">' +
+          '<div class="sheet-row-name">' + esc(it.n) + '</div>' +
+          (it.d ? '<div class="sheet-row-desc">' + esc(it.d) + '</div>' : '') +
+        '</div>' +
+        '<div class="stepper" id="sheet-stepper-' + id + '"></div>' +
+      '</div>';
+    }).join('');
+
+    entries.forEach(([id]) => {
+      const el = document.getElementById('sheet-stepper-' + id);
+      renderStepper(el, ITEMS[id]);
+    });
+
+    const count = entries.reduce((s, [, q]) => s + q, 0);
+    document.getElementById('sheet-total').textContent = count + ' ' + pluralPositions(count);
+  }
+
+  function openSheet(){
+    sheetOpen = true;
+    renderSheet();
+    document.getElementById('overlay').classList.add('visible');
+    document.getElementById('sheet').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSheet(){
+    sheetOpen = false;
+    document.getElementById('overlay').classList.remove('visible');
+    document.getElementById('sheet').classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+
+  function clearCart(){
+    cart = {};
+    updateBar();
+    renderSheet();
+    document.querySelectorAll('.item').forEach(rowEl => {
+      const id = rowEl.id.replace('item-', '');
+      const item = ITEMS[id];
+      const ctrl = rowEl.querySelector('.stepper');
+      if(item && ctrl) renderControl(ctrl, item);
+    });
+  }
+
+  function submitOrder(){
+    if(Object.keys(cart).length === 0) return;
+    const body = document.getElementById('sheet-body');
+    body.innerHTML =
+      '<div class="success">' +
+        '<span class="success-icon">✓</span>' +
+        '<p>Заказ подтверждён</p>' +
+        '<p class="success-sub">Можно передавать на кухню</p>' +
+      '</div>';
+    document.getElementById('sheet-footer').style.display = 'none';
+    setTimeout(() => {
+      clearCart();
+      closeSheet();
+      document.getElementById('sheet-footer').style.display = '';
+      document.getElementById('table-number').value = '';
+    }, 1700);
+  }
+
+  /* ---------- editing helpers ---------- */
+  function makeEditable(el, getVal, setVal, opts){
+    opts = opts || {};
+    el.addEventListener('input', () => { setVal(el.textContent); });
+    el.addEventListener('blur', () => {
+      let v = el.textContent.trim();
+      if(opts.maxLen) v = v.slice(0, opts.maxLen);
+      if(!v && opts.fallback) v = opts.fallback;
+      setVal(v);
+      el.textContent = v;
+    });
+    el.addEventListener('paste', e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+    if(opts.singleLine){
+      el.addEventListener('keydown', e => {
+        if(e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+      });
+    }
+  }
+
+  function deleteItem(id){
+    for(const cat of MENU){
+      const idx = cat.items.findIndex(i => i.id === id);
+      if(idx > -1){
+        cat.items.splice(idx, 1);
+        delete ITEMS[id];
+        delete cart[id];
+        renderAll();
+        updateBar();
+        return;
+      }
+    }
+  }
+
+  function addItem(catId){
+    const cat = MENU.find(c => c.id === catId);
+    if(!cat) return;
+    const id = 'it' + Date.now().toString(36) + Math.floor(Math.random() * 100);
+    const item = { id, n: 'Новое блюдо', d: '', pop: false };
+    cat.items.push(item);
+    ITEMS[id] = item;
+    renderAll();
+    requestAnimationFrame(() => {
+      const el = document.getElementById('name-' + id);
+      if(el){
+        el.focus();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+  }
+
+  function addCategory(){
+    const id = 'cat' + Date.now().toString(36);
+    MENU.push({ id, title: 'Новая категория', emoji: '🍽️', items: [] });
+    renderAll();
+    requestAnimationFrame(() => {
+      document.getElementById('sec-' + id).scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'start' });
+    });
+  }
+
+  function deleteCategory(catId){
+    const cat = MENU.find(c => c.id === catId);
+    if(!cat) return;
+    if(!confirm('Удалить категорию «' + cat.title + '» со всеми блюдами (' + cat.items.length + ')?')) return;
+    cat.items.forEach(i => { delete ITEMS[i.id]; delete cart[i.id]; });
+    const idx = MENU.findIndex(c => c.id === catId);
+    MENU.splice(idx, 1);
+    renderAll();
+    updateBar();
+  }
+
+  function toggleEditMode(){
+    editMode = !editMode;
+    document.body.classList.toggle('edit-mode', editMode);
+    const btn = document.getElementById('edit-toggle');
+    btn.textContent = editMode ? '✅' : '✏️';
+    btn.classList.toggle('active', editMode);
+    btn.title = editMode ? 'Готово' : 'Редактировать меню';
+    if(editMode) closeSheet();
+    renderAll();
+  }
+
+  /* ---------- rendering ---------- */
+  function renderAll(){
+    const nav = document.getElementById('nav');
+    const main = document.getElementById('menu');
+    nav.innerHTML = '';
+    main.innerHTML = '';
+
+    MENU.forEach((cat, idx) => {
+      const pill = document.createElement('button');
+      pill.className = 'pill' + (idx === 0 ? ' active' : '');
+      pill.id = 'pill-' + cat.id;
+      pill.textContent = cat.emoji + ' ' + cat.title;
+      pill.addEventListener('click', () => {
+        document.getElementById('sec-' + cat.id).scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'start' });
+      });
+      nav.appendChild(pill);
+
+      const sec = document.createElement('section');
+      sec.className = 'cat';
+      sec.id = 'sec-' + cat.id;
+      if(idx > 0){
+        const div = document.createElement('div');
+        div.className = 'cat-divider';
+        sec.appendChild(div);
+      }
+
+      const head = document.createElement('div');
+      head.className = 'cat-head';
+      head.innerHTML =
+        '<span class="cat-emoji" id="emoji-' + cat.id + '"' + (editMode ? ' contenteditable="true"' : '') + '>' + esc(cat.emoji) + '</span>' +
+        '<h2 id="title-' + cat.id + '"' + (editMode ? ' contenteditable="true"' : '') + '>' + esc(cat.title) + '</h2>' +
+        '<span class="cat-count">' + cat.items.length + '</span>' +
+        (editMode ? '<button class="cat-del" data-cat="' + cat.id + '" aria-label="Удалить категорию">🗑</button>' : '');
+      sec.appendChild(head);
+
+      if(editMode){
+        const emojiEl = head.querySelector('#emoji-' + cat.id);
+        makeEditable(emojiEl, () => cat.emoji, v => cat.emoji = v, { singleLine: true, maxLen: 4, fallback: '🍽️' });
+        const titleEl = head.querySelector('#title-' + cat.id);
+        makeEditable(titleEl, () => cat.title, v => cat.title = v, { singleLine: true, fallback: 'Категория' });
+        head.querySelector('.cat-del').addEventListener('click', () => deleteCategory(cat.id));
+      }
+
+      const list = document.createElement('div');
+      list.className = 'items';
+      sec.appendChild(list);
+
+      cat.items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.id = 'item-' + item.id;
+
+        const badgeHTML = editMode
+          ? '<button class="badge-toggle' + (item.pop ? ' active' : '') + '" data-id="' + item.id + '">★ хит</button>'
+          : (item.pop ? '<span class="badge">хит</span>' : '');
+
+        const descHTML = editMode
+          ? '<div class="item-desc" id="desc-' + item.id + '" contenteditable="true" data-placeholder="Ингредиенты…">' + esc(item.d) + '</div>'
+          : (item.d ? '<div class="item-desc" id="desc-' + item.id + '">' + esc(item.d) + '</div>' : '');
+
+        row.innerHTML =
+          '<div class="item-main">' +
+            '<div class="item-name">' +
+              '<span class="item-name-text" id="name-' + item.id + '"' + (editMode ? ' contenteditable="true"' : '') + '>' + esc(item.n) + '</span>' +
+              badgeHTML +
+            '</div>' +
+            descHTML +
+          '</div>' +
+          '<div class="stepper"></div>';
+        list.appendChild(row);
+
+        renderControl(row.querySelector('.stepper'), item);
+
+        if(editMode){
+          const nameEl = row.querySelector('#name-' + item.id);
+          makeEditable(nameEl, () => item.n, v => item.n = v, { singleLine: true, fallback: 'Без названия' });
+          const descEl = row.querySelector('#desc-' + item.id);
+          if(descEl) makeEditable(descEl, () => item.d, v => item.d = v, {});
+          const badgeBtn = row.querySelector('.badge-toggle');
+          if(badgeBtn) badgeBtn.addEventListener('click', () => {
+            item.pop = !item.pop;
+            renderAll();
+          });
+        }
+      });
+
+      if(editMode){
+        const addBtn = document.createElement('button');
+        addBtn.className = 'add-item-btn';
+        addBtn.textContent = '+ Добавить блюдо';
+        addBtn.addEventListener('click', () => addItem(cat.id));
+        sec.appendChild(addBtn);
+      }
+
+      main.appendChild(sec);
+    });
+
+    if(editMode){
+      const addCatBtn = document.createElement('button');
+      addCatBtn.className = 'add-cat-btn';
+      addCatBtn.id = 'add-cat-btn';
+      addCatBtn.textContent = '+ Добавить категорию';
+      addCatBtn.addEventListener('click', addCategory);
+      main.appendChild(addCatBtn);
+    }
+
+    applySearch();
+    setupNavHighlight();
+  }
+
+  function applySearch(){
+    const q = searchQuery.trim().toLowerCase();
+    let anyVisible = false;
+    MENU.forEach(cat => {
+      let catHasVisible = false;
+      cat.items.forEach(item => {
+        const hay = (item.n + ' ' + item.d).toLowerCase();
+        const match = !q || hay.includes(q);
+        const rowEl = document.getElementById('item-' + item.id);
+        if(rowEl) rowEl.style.display = match ? '' : 'none';
+        if(match) catHasVisible = true;
+      });
+      const secEl = document.getElementById('sec-' + cat.id);
+      if(secEl) secEl.style.display = (catHasVisible || editMode) ? '' : 'none';
+      const pill = document.getElementById('pill-' + cat.id);
+      if(pill) pill.style.display = (catHasVisible || editMode || !q) ? '' : 'none';
+      if(catHasVisible) anyVisible = true;
+    });
+    document.getElementById('no-results').style.display = (!anyVisible && q && !editMode) ? 'block' : 'none';
+  }
+
+  function setupNavHighlight(){
+    if(navObserver) navObserver.disconnect();
+    const sections = MENU.map(c => document.getElementById('sec-' + c.id)).filter(Boolean);
+    navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = entry.target.id.replace('sec-', '');
+          document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+          const pill = document.getElementById('pill-' + id);
+          if(pill){
+            pill.classList.add('active');
+            pill.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'nearest', inline: 'center' });
+          }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(s => navObserver.observe(s));
+  }
+
+  /* ---------- export a working standalone copy with current edits ---------- */
+  function exportSite(){
+    try{
+      const clone = document.documentElement.cloneNode(true);
+      clone.classList.remove('edit-mode');
+
+      const overlayEl = clone.querySelector('#overlay'); if(overlayEl) overlayEl.classList.remove('visible');
+      const sheetEl = clone.querySelector('#sheet'); if(sheetEl) sheetEl.classList.remove('visible');
+      const barEl = clone.querySelector('#bar'); if(barEl) barEl.classList.remove('visible');
+      const editBtn = clone.querySelector('#edit-toggle');
+      if(editBtn){ editBtn.textContent = '✏️'; editBtn.classList.remove('active'); editBtn.title = 'Редактировать меню'; }
+
+      const navEl = clone.querySelector('#nav'); if(navEl) navEl.innerHTML = '';
+      const menuEl = clone.querySelector('#menu'); if(menuEl) menuEl.innerHTML = '';
+      const sheetBodyEl = clone.querySelector('#sheet-body'); if(sheetBodyEl) sheetBodyEl.innerHTML = '';
+      const noResultsEl = clone.querySelector('#no-results'); if(noResultsEl) noResultsEl.style.display = 'none';
+
+      const scripts = clone.querySelectorAll('script');
+      let replaced = false;
+      scripts.forEach(s => {
+        if(s.textContent.includes('MENU_DATA_START')){
+          const menuJSON = JSON.stringify(MENU, null, 2).replace(/</g, '\\u003c');
+          s.textContent = s.textContent.replace(
+            /\/\* MENU_DATA_START \*\/[\s\S]*?\/\* MENU_DATA_END \*\//,
+            '/* MENU_DATA_START */\n  const MENU = ' + menuJSON + ';\n  /* MENU_DATA_END */'
+          );
+          replaced = true;
+        }
+      });
+      if(!replaced) throw new Error('menu marker not found');
+
+      const html = '<!doctype html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = 'ravat-menu-' + stamp + '.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('Файл сохранён ✓');
+    }catch(err){
+      showToast('Не удалось скачать файл');
+      console.error(err);
+    }
+  }
+
+  /* ---------- init ---------- */
+  renderAll();
+
+  document.getElementById('bar-cta').addEventListener('click', openSheet);
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  document.getElementById('overlay').addEventListener('click', closeSheet);
+  document.getElementById('sheet-clear').addEventListener('click', clearCart);
+  document.getElementById('submit-btn').addEventListener('click', submitOrder);
+  document.getElementById('share-btn').addEventListener('click', shareOrder);
+  document.getElementById('edit-toggle').addEventListener('click', toggleEditMode);
+  document.getElementById('export-btn').addEventListener('click', exportSite);
+  document.getElementById('edit-banner-export').addEventListener('click', exportSite);
+
+  const searchInput = document.getElementById('search');
+  const searchClear = document.getElementById('search-clear');
+  searchInput.addEventListener('input', e => {
+    searchQuery = e.target.value;
+    searchClear.hidden = !searchQuery;
+    applySearch();
+  });
+  searchClear.addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    searchClear.hidden = true;
+    applySearch();
+    searchInput.focus();
+  });
+</script>
+</body>
+</html>
